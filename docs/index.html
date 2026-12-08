@@ -56,6 +56,11 @@ h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:8px}
 .btn:hover{transform:translateY(-2px)}
 .btn-main{background:linear-gradient(135deg,var(--pink),#ff7a3d);color:#fff;box-shadow:0 0 0 0 rgba(255,47,160,.6),0 10px 30px rgba(255,47,160,.35);font-size:1.1rem}
 .btn-main:hover{box-shadow:0 0 0 6px rgba(255,47,160,.18),0 14px 38px rgba(255,47,160,.5)}
+.btn-sponsor{border-color:#ff5fb0;background:rgba(255,47,160,.12);color:#ffd0ea}
+.btn-sponsor:hover{background:rgba(255,47,160,.25);border-color:#ff5fb0}
+.support{text-align:center;padding:64px 0}
+.support .heart{font-size:2.6rem;filter:drop-shadow(0 0 18px rgba(255,47,160,.8))}
+.support p{color:var(--muted);max-width:56ch;margin:10px auto 26px}
 .btn-ghost{border-color:var(--line);background:rgba(26,15,61,.6);color:var(--text)}
 .btn-ghost:hover{border-color:var(--cyan)}
 .meta{color:var(--muted);font-size:.9rem;margin-top:14px;min-height:1.4em}
@@ -138,6 +143,7 @@ footer a{color:var(--cyan)}
       </a>
       <a class="btn btn-ghost" href="#galerie">Voir les photos et vidéos</a>
       <a class="btn btn-ghost" href="#installer">Comment l’installer ?</a>
+      <a class="btn btn-sponsor" href="https://github.com/sponsors/janintibo-art" target="_blank" rel="noopener">♥ Me soutenir</a>
     </div>
     <p class="meta" id="meta">Dernière version disponible sur GitHub</p>
     <div class="stats">
@@ -205,10 +211,19 @@ footer a{color:var(--cyan)}
   </div>
 </section>
 
+<section class="support" id="soutien">
+  <div class="wrap">
+    <div class="heart" aria-hidden="true">♥</div>
+    <h2>Un jeu gratuit, fait avec passion</h2>
+    <p>AR Sports est gratuit, sans publicité et le restera. Si vous l'aimez et que vous voulez m'aider à continuer (nouveaux jeux, améliorations), vous pouvez me soutenir sur GitHub Sponsors. Merci !</p>
+    <a class="btn btn-main" href="https://github.com/sponsors/janintibo-art" target="_blank" rel="noopener">♥ Devenir sponsor sur GitHub</a>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p><img src="logo.png" alt="AR Sports" width="300" style="max-width:80%;margin-bottom:12px"></p>
-    <p>AR Sports, un projet libre et gratuit · <a href="https://github.com/janintibo-art/ar-sports">Code source et versions sur GitHub</a> · <a href="https://github.com/janintibo-art/ar-sports/releases/latest">Toutes les versions</a></p>
+    <p>AR Sports, un projet libre et gratuit · <a href="https://github.com/janintibo-art/ar-sports">Code source et versions sur GitHub</a> · <a href="https://github.com/janintibo-art/ar-sports/releases/latest">Toutes les versions</a> · <a href="https://github.com/sponsors/janintibo-art">Me soutenir</a></p>
     <p style="margin-top:6px">Application non officielle, non affiliée à Meta. Meta et Quest sont des marques de Meta Platforms.</p>
   </div>
 </footer>
