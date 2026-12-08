@@ -287,3 +287,7 @@ Base v49. `UiPanel.floor_clearance` empêche le panneau de descendre dans la tab
 - Arc : `assisted_dir` (aide à la visée par niveau : assist/cone) et réticule jaune `_sight` (facile, normal).
 - Grenouille : la bouche ouverte est le trou des 500 points (mâchoire derrière, dents, langue).
 - Contrôle check_v54 dans la CI. Voir NOTES_V54.md.
+
+## v55–v56 — page GitHub Pages, logo et icône
+- v55 : page de présentation dans docs/ (index.html, galerie lue depuis docs/media/index.json + dossier docs/media via l'API GitHub, vidéo d'aperçu, bouton APK vers releases/latest/download/ar_sports.apk). Pages : source main /docs. URL : https://janintibo-art.github.io/ar-sports/
+- v56 (0.56.0) : nouveau logo et icône (boule de bowling rose, quille, visière néon). icon.svg, icons/icon_192.png, adaptive_bg/fg/mono_432.png ; docs/logo.svg|png, favicon.svg, og.png ajoutés au site.
