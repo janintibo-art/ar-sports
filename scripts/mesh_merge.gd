@@ -67,8 +67,16 @@ static func _tintable(m: Material) -> bool:
 	return s.albedo_texture == null and not s.emission_enabled and s.normal_texture == null and not s.vertex_color_use_as_albedo and s.shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED
 
 
+## Pas d'arrondi de la rugosité/métal pour regrouper des matériaux voisins (0 = exact).
+static var quant := 0.0
+
+
+static func _snap(v: float) -> float:
+	return v if quant <= 0.0 else snappedf(v, quant)
+
+
 static func _tint_key(s: StandardMaterial3D, shadow: int) -> String:
-	return "tint|%.3f|%.3f|%d|%d" % [s.roughness, s.metallic, s.cull_mode, shadow]
+	return "tint|%.3f|%.3f|%d|%d" % [_snap(s.roughness), _snap(s.metallic), s.cull_mode, shadow]
 
 
 ## Ajoute à `acc` les sommets de la surface `surf` de `mesh`, transformés par `xf` et colorés en `col`.

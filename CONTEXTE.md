@@ -303,3 +303,7 @@ Base v49. `UiPanel.floor_clearance` empêche le panneau de descendre dans la tab
 ## v60 (0.60.0) — fusion du décor
 - MeshMerge.merge_static(..., tint=true) fusionne aussi les matériaux unis (couleurs en sommets) ; appelé à la fin de Decor.tree/bush/bench/lamp/plant/flower_box/sport_corner. Pétanque 240 → 183 appels de dessin, palet 221 → 187, billard 215 → 183. check_v60 dans le CI. Voir NOTES_V60.md.
 - Reste : éclairage d'appoint, options 120 Hz, fusion des figurines mobiles du baby-foot (330 appels).
+
+## v61 (0.61.0) — baby-foot allégé
+- `scripts/babyfoot/merge_v51.gd` fusionne joueurs, barres et table avec `tint=true` ; `MeshMerge.quant` (0.3 le temps de la fusion) rapproche les rugosités/métaux voisins.
+- Appels de dessin du baby-foot (panneau masqué) : 260 → 174. Contrôle : `tools/check_v61.gd` (étape CI ajoutée). Détails : NOTES_V61.md.

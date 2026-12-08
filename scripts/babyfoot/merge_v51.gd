@@ -34,16 +34,18 @@ func merge(game: Node) -> int:
 	if game.has_meta(META_KEY):
 		return 0
 	var removed := 0
+	MeshMerge.quant = 0.3
 	var rods = game.get("_rods")
 	if rods != null:
 		for r in rods:
 			if is_instance_valid(r.pivot):
-				removed += MeshMerge.merge_static(r.pivot, null, "FusionJoueurs")
+				removed += MeshMerge.merge_static(r.pivot, null, "FusionJoueurs", true)
 			if is_instance_valid(r.node):
-				removed += MeshMerge.merge_static(r.node, r.pivot, "FusionBarre")
+				removed += MeshMerge.merge_static(r.node, r.pivot, "FusionBarre", true)
 	var table = game.get("_table")
 	if is_instance_valid(table):
-		removed += MeshMerge.merge_static(table, null, "FusionTable")
+		removed += MeshMerge.merge_static(table, null, "FusionTable", true)
+	MeshMerge.quant = 0.0
 	game.set_meta(META_KEY, true)
 	game.set_meta("babyfoot_merge_v51_removed", removed)
 	return removed
