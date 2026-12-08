@@ -71,6 +71,7 @@ var _field: Node3D
 var _hoop: Node3D
 var _board: MolkkyBoard
 var _leo: Spectator
+var _shadows: Array = []
 var _panel: UiPanel
 var _panel_page := ""
 var _panel_was_visible := false
@@ -219,6 +220,7 @@ func _build_ball() -> void:
 	_ball.visible = false
 	_ball.body_entered.connect(_on_ball_contact)
 	add_child(_ball)
+	_shadows.append(BodyShadow.attach(self, _ball, 0.26, 0.0))
 
 
 func _build_hoop() -> void:
@@ -695,6 +697,8 @@ func _on_ball_contact(body: Node) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	for sh in _shadows:
+		sh.update()
 	if _message_time > 0.0:
 		_message_time -= delta
 		if _message_time <= 0.0:

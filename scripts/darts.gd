@@ -772,9 +772,7 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings:
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _record(mode: String) -> int:
 	return int(_save.get_value("records", mode, 0))
 
@@ -786,9 +784,7 @@ func _record_text(mode: String) -> String:
 
 func _set_record(mode: String, darts: int) -> void:
 	_save.set_value("records", mode, darts)
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 # ================================================================ auto-test
 
 ## Prédit où la pointe coupera le plan de la cible (même intégration que le vol).

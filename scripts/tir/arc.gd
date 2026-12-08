@@ -809,7 +809,7 @@ func _next_arrow() -> void:
 		_best_end = maxi(_best_end, _end_pts)
 		if _end_pts > _stat("best_end"):
 			_save.set_value("records", "best_end", _end_pts)
-			_save.save(SAVE_PATH)
+			VisualStyle.write_cfg(_save, SAVE_PATH)
 		_announce("Volée : %d" % _end_pts, Color(1, 0.8, 0.2), 2.0)
 		_update_scoreboard()
 		state = State.PAUSE
@@ -960,7 +960,7 @@ func _end_mobile() -> void:
 	var pts: int = scores[0]
 	if pts > _stat("best_mobile"):
 		_save.set_value("records", "best_mobile", pts)
-		_save.save(SAVE_PATH)
+		VisualStyle.write_cfg(_save, SAVE_PATH)
 	_announce("%d points sur %d flèches" % [pts, MOBILE_ARROWS], Color(1, 0.8, 0.2), 3.0)
 	_scoreboard.celebrate("win")
 	if _selftest:
@@ -1099,18 +1099,14 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings:
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _stat(key: String) -> int:
 	return int(_save.get_value("records", key, 0))
 
 
 func _bump_stat(key: String) -> void:
 	_save.set_value("records", key, _stat(key) + 1)
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 # ================================================================ auto-test
 
 func _st_check(name: String, ok: bool, detail: String = "") -> void:

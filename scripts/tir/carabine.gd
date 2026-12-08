@@ -841,7 +841,7 @@ func _next_shot() -> void:
 		_best_series = maxi(_best_series, _series_pts)
 		if _series_pts > _stat("best_series"):
 			_save.set_value("records", "best_series", _series_pts)
-			_save.save(SAVE_PATH)
+			VisualStyle.write_cfg(_save, SAVE_PATH)
 		_announce("Série : %d" % _series_pts, Color(1, 0.8, 0.2), 2.0)
 		_update_scoreboard()
 		state = State.PAUSE
@@ -962,7 +962,7 @@ func _end_gallery() -> void:
 	var rec := pts > _stat("best_gallery")
 	if rec:
 		_save.set_value("records", "best_gallery", pts)
-		_save.save(SAVE_PATH)
+		VisualStyle.write_cfg(_save, SAVE_PATH)
 	var summary := "%d points%s" % [pts, "  ·  nouveau record !" if rec else ""]
 	_announce(summary, Color(1, 0.8, 0.2), 3.0)
 	_scoreboard.celebrate("win")
@@ -1096,18 +1096,14 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings:
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _stat(key: String) -> int:
 	return int(_save.get_value("records", key, 0))
 
 
 func _bump_stat(key: String) -> void:
 	_save.set_value("records", key, _stat(key) + 1)
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 # ================================================================ auto-test
 
 func _st_check(name: String, ok: bool, detail: String = "") -> void:

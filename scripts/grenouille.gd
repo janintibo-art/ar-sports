@@ -81,6 +81,8 @@ var _frog: Node3D
 var _blades: Array[Node3D] = []
 var _board: MolkkyBoard
 var _gaston: Spectator
+var _shadows: Array = []
+var _puck_shadow: BodyShadow
 var _panel: UiPanel
 var _panel_page := ""
 var _panel_was_visible := false
@@ -199,6 +201,8 @@ func _build_puck() -> void:
 	_puck.freeze = true
 	_puck.visible = false
 	add_child(_puck)
+	_puck_shadow = BodyShadow.attach(self, _puck, 0.2, 0.0)
+	_shadows.append(_puck_shadow)
 
 
 func _static_box(parent: Node3D, size: Vector3, pos: Vector3) -> void:
@@ -240,6 +244,9 @@ func _build_cabinet() -> void:
 	c.name = "Meuble"
 	c.position = Vector3(0, 0, cz)
 	_field.add_child(c)
+	if _puck_shadow != null:
+		_puck_shadow.table_rect = Rect2(-CAB_W / 2.0, cz - CAB_D / 2.0, CAB_W, CAB_D)
+		_puck_shadow.table_y = TOP + 0.004
 	# Plateau
 	c.add_child(BowlingArt.box(Vector3(CAB_W, 0.04, CAB_D), wood, Vector3(0, TOP - 0.02, 0)))
 	c.add_child(BowlingArt.box(Vector3(CAB_W - 0.08, 0.004, CAB_D - 0.08), felt, Vector3(0, TOP + 0.002, 0.0)))
@@ -722,6 +729,8 @@ func _assist(p: Vector3, v: Vector3) -> Vector3:
 # ================================================================ physique et déroulement
 
 func _physics_process(delta: float) -> void:
+	for sh in _shadows:
+		sh.update()
 	if _message_time > 0.0:
 		_message_time -= delta
 		if _message_time <= 0.0:

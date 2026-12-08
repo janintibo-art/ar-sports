@@ -1168,24 +1168,18 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings:
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _stat(key: String) -> int:
 	return int(_save.get_value("records", key, 0))
 
 
 func _bump_stat(key: String) -> void:
 	_save.set_value("records", key, _stat(key) + 1)
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _best_stat(key: String, value: int) -> void:
 	if value > _stat(key):
 		_save.set_value("records", key, value)
-		_save.save(SAVE_PATH)
-
-
+		VisualStyle.write_cfg(_save, SAVE_PATH)
 # ================================================================ auto-test
 
 func _st_check(name: String, ok: bool, detail: String = "") -> void:

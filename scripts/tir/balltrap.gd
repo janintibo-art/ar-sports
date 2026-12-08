@@ -661,7 +661,7 @@ func _end_match() -> void:
 	var rec: bool = scores[0] > _stat(key)
 	if rec:
 		_save.set_value("records", key, scores[0])
-		_save.save(SAVE_PATH)
+		VisualStyle.write_cfg(_save, SAVE_PATH)
 	var win: bool = scores[0] > scores[1]
 	var summary := "Vous %d – %d Robin  (%d / %d touchés)" % [scores[0], scores[1], _hits, int(settings["count"])]
 	if scores[0] == scores[1]:
@@ -743,18 +743,14 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings:
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _stat(key: String) -> int:
 	return int(_save.get_value("records", key, 0))
 
 
 func _bump_stat(key: String) -> void:
 	_save.set_value("records", key, _stat(key) + 1)
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 # ================================================================ auto-test
 
 func _st_check(name: String, ok: bool, detail: String = "") -> void:

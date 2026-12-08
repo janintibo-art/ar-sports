@@ -295,3 +295,7 @@ Base v49. `UiPanel.floor_clearance` empêche le panneau de descendre dans la tab
 ## v58 (0.58.0) — workflow
 - Export release avec repli debug (variables GODOT_ANDROID_KEYSTORE_RELEASE_* = clé debug), publication non destructive de la release « latest » (upload --clobber, étiquette déplacée), paths-ignore pour docs/ README et notes. Voir NOTES_V58.md.
 - Reste : options graphiques (MSAA 4×, ombres de contact, éclairage), fusion des décors Mölkky/pétanque/grenouille, retour de ConfigFile.save().
+
+## v59 (0.59.0) — finitions graphiques
+- BodyShadow (ombre qui suit un objet) pour basket, grenouille, Mölkky ; MSAA 3D 4x ; VisualStyle.write_cfg pour toutes les sauvegardes ; check_v59 dans le CI. Voir NOTES_V59.md.
+- Reste : fusion des décors (arbres, bancs, plantes), éclairage d'appoint, options 120 Hz.

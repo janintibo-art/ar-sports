@@ -715,7 +715,7 @@ func _end_training() -> void:
 	var g: int = scores[0]
 	if g > _stat("best_goals"):
 		_save.set_value("records", "best_goals", g)
-		_save.save(SAVE_PATH)
+		VisualStyle.write_cfg(_save, SAVE_PATH)
 	_announce("Temps ! %d but%s" % [g, "s" if g > 1 else ""], Color(0.4, 1, 0.5), 3.0)
 	_scoreboard.celebrate("win")
 	_release_rods()
@@ -841,18 +841,14 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings:
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _stat(key: String) -> int:
 	return int(_save.get_value("records", key, 0))
 
 
 func _bump_stat(key: String) -> void:
 	_save.set_value("records", key, _stat(key) + 1)
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 # ================================================================ auto-test
 
 func _st_check(name: String, ok: bool, detail: String = "") -> void:

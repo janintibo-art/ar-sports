@@ -60,6 +60,7 @@ var _hands: Array = []
 var _field: Node3D
 var _board: MolkkyBoard
 var _marcel: Spectator
+var _shadows: Array = []
 var _panel: UiPanel
 var _panel_page := ""
 var _panel_was_visible := false
@@ -193,6 +194,7 @@ func _build_pins() -> void:
 		add_child(b)
 		b.freeze = true
 		_pins.append(b)
+		_shadows.append(BodyShadow.attach(self, b, 0.15, GROUND_TOP))
 
 
 func _build_stick() -> void:
@@ -223,6 +225,7 @@ func _build_stick() -> void:
 	_stick.add_child(BowlingArt.cylinder(STICK_R * 1.02, STICK_R * 1.02, 0.02, BowlingArt.mat(Color(0.75, 0.2, 0.15), 0.6), Vector3(0, 0.04, 0), 16))
 	_stick.body_entered.connect(_on_stick_hit)
 	add_child(_stick)
+	_shadows.append(BodyShadow.attach(self, _stick, 0.34, GROUND_TOP))
 	_stick.freeze = true
 	_stick.visible = false
 
@@ -699,6 +702,8 @@ func _assist(p: Vector3, v: Vector3) -> Vector3:
 # ================================================================ physique et déroulement
 
 func _physics_process(delta: float) -> void:
+	for sh in _shadows:
+		sh.update()
 	if _message_time > 0.0:
 		_message_time -= delta
 		if _message_time <= 0.0:
@@ -1005,24 +1010,18 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings:
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _stat(key: String) -> int:
 	return int(_save.get_value("records", key, 0))
 
 
 func _bump_stat(key: String) -> void:
 	_save.set_value("records", key, _stat(key) + 1)
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _best_stat(key: String, value: int) -> void:
 	if value > _stat(key):
 		_save.set_value("records", key, value)
-		_save.save(SAVE_PATH)
-
-
+		VisualStyle.write_cfg(_save, SAVE_PATH)
 # ================================================================ auto-test
 
 func _st_check(name: String, ok: bool, detail: String = "") -> void:

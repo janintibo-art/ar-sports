@@ -27,6 +27,13 @@ static func load_preferences() -> void:
 		music_volume = clampf(float(cfg.get_value("audio", "music", 1.0)), 0.0, 1.0)
 		effects_volume = clampf(float(cfg.get_value("audio", "effects", 1.0)), 0.0, 1.0)
 
+## Écrit un fichier de sauvegarde et signale l'échec (au lieu de l'ignorer en silence).
+static func write_cfg(cfg: ConfigFile, path: String) -> Error:
+	var err := cfg.save(path)
+	if err != OK:
+		push_warning("Sauvegarde impossible (%s), erreur %d" % [path, err])
+	return err
+
 static func _save() -> Error:
 	var cfg := ConfigFile.new()
 	cfg.set_value("graphics", "detailed", detailed)

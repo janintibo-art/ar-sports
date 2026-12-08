@@ -698,7 +698,7 @@ func _game_over() -> void:
 	var mode: String = settings["mode"]
 	if best > _record(mode):
 		_save.set_value("records", mode, best)
-		_save.save(SAVE_PATH)
+		VisualStyle.write_cfg(_save, SAVE_PATH)
 		summary += "\nNouveau record !"
 	Sound.play("cheer_big", -2.0)
 	show_message("", 0.0)
@@ -1150,9 +1150,7 @@ func _load_save() -> void:
 func _save_settings() -> void:
 	for k in settings.keys():
 		_save.set_value("settings", k, settings[k])
-	_save.save(SAVE_PATH)
-
-
+	VisualStyle.write_cfg(_save, SAVE_PATH)
 func _record(mode: String) -> int:
 	return int(_save.get_value("records", mode, 0))
 
