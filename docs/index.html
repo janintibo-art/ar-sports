@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Sports</title>
+<meta name="description" content="AR Sports : bowling, billard, baby-foot, fléchettes, pétanque et plus encore, en réalité mixte sur Meta Quest 3. Gratuit.">
+<meta property="og:title" content="AR Sports, les jeux de bar en réalité mixte">
+<meta property="og:description" content="11 jeux à jouer dans votre salon avec un Meta Quest 3. Gratuit, sans publicité.">
+<meta property="og:image" content="media/01-bowling-piste.jpg">
+<meta name="theme-color" content="#0b0620">
+<link rel="icon" href="../icon.svg">
+<style>
+:root{
+  --bg:#0b0620; --bg2:#140a33; --card:#1a0f3d; --line:#2e1d63;
+  --text:#f3eeff; --muted:#b4a8d9;
+  --pink:#ff2fa0; --cyan:#22e4ff; --gold:#ffd34d;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:8px}
+.eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:34px}
+
+/* Hero */
+.hero{background:#0b0620;position:relative;min-height:92vh;display:grid;align-items:center;isolation:isolate;padding:90px 0 60px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:
+   radial-gradient(60% 50% at 20% 10%,rgba(255,47,160,.35),transparent 70%),
+   radial-gradient(50% 60% at 90% 30%,rgba(34,228,255,.28),transparent 70%),
+   linear-gradient(180deg,rgba(18,7,51,.55),rgba(11,6,32,.35))}
+.hero video,.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.55;filter:saturate(1.2)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,6,32,.1),var(--bg))}
+.lanes{position:absolute;left:0;right:0;bottom:0;height:38%;z-index:-1;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 80px,rgba(34,228,255,.18) 80px 82px);
+  mask-image:linear-gradient(0deg,#000,transparent);-webkit-mask-image:linear-gradient(0deg,#000,transparent);
+  transform:perspective(500px) rotateX(55deg);transform-origin:bottom}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:rgba(26,15,61,.7);color:var(--muted);font-size:.85rem;backdrop-filter:blur(6px)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#3dff9a;box-shadow:0 0 10px #3dff9a}
+.logo{font-size:clamp(3rem,11vw,7rem);font-weight:900;letter-spacing:-.03em;margin:18px 0 6px;
+  background:linear-gradient(90deg,var(--gold),#fff 40%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,47,160,.55))}
+.logo span{background:linear-gradient(90deg,var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:clamp(1.1rem,2.6vw,1.5rem);max-width:30ch;color:#e6dcff}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:14px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:linear-gradient(135deg,var(--pink),#ff7a3d);color:#fff;box-shadow:0 0 0 0 rgba(255,47,160,.6),0 10px 30px rgba(255,47,160,.35);font-size:1.1rem}
+.btn-main:hover{box-shadow:0 0 0 6px rgba(255,47,160,.18),0 14px 38px rgba(255,47,160,.5)}
+.btn-ghost{border-color:var(--line);background:rgba(26,15,61,.6);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.meta{color:var(--muted);font-size:.9rem;margin-top:14px;min-height:1.4em}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:44px}
+.stats b{display:block;font-size:2rem;color:var(--gold);line-height:1}
+.stats span{color:var(--muted);font-size:.85rem}
+
+/* Jeux */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.game{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.game:hover{transform:translateY(-4px);border-color:var(--c,var(--pink))}
+.game::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c,var(--pink));box-shadow:0 0 16px var(--c,var(--pink))}
+.game .ic{font-size:2rem;display:block;margin-bottom:8px}
+.game h3{font-size:1.1rem;margin-bottom:4px}
+.game p{color:var(--muted);font-size:.9rem}
+.game.new::after{content:"NOUVEAU";position:absolute;top:12px;right:12px;font-size:.62rem;font-weight:800;letter-spacing:.1em;background:var(--gold);color:#241500;padding:2px 8px;border-radius:99px}
+
+/* Galerie */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:7px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem}
+.chip[aria-pressed=true]{background:var(--cyan);color:#04161a;border-color:var(--cyan);font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.shot{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:zoom-in;aspect-ratio:16/10;padding:0;display:block;width:100%;color:inherit;font:inherit;text-align:left}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.shot:hover img{transform:scale(1.06)}
+.shot figcaption,.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(0deg,rgba(8,4,24,.92),transparent);font-weight:600;font-size:.92rem}
+.shot.video{grid-column:span 2;aspect-ratio:auto}
+.shot.video img{aspect-ratio:16/9;object-position:center top}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:72px;height:72px;border-radius:50%;background:rgba(255,47,160,.9);display:grid;place-items:center;box-shadow:0 0 30px rgba(255,47,160,.7)}
+.play span::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+@media(max-width:620px){.shot.video{grid-column:auto}}
+.empty{color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:var(--radius);text-align:center}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,2,16,.94);display:none;place-items:center;z-index:50;padding:16px}
+.lb.open{display:grid}
+.lb-in{max-width:min(1200px,100%);max-height:100%;display:grid;gap:10px;justify-items:center}
+.lb img,.lb video{max-width:100%;max-height:78vh;border-radius:12px;box-shadow:0 0 60px rgba(255,47,160,.3)}
+.lb p{color:var(--muted);text-align:center}
+.lb button{position:absolute;background:rgba(26,15,61,.85);border:1px solid var(--line);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+
+/* Installation */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);font-weight:900;margin-bottom:14px;box-shadow:0 0 16px rgba(255,47,160,.6)}
+.step h3{margin-bottom:6px;font-size:1.05rem}
+.step p,.step li{color:var(--muted);font-size:.92rem}
+code{background:#0b0620;border:1px solid var(--line);padding:2px 8px;border-radius:6px;font-size:.85em;color:var(--cyan);word-break:break-all}
+.note{margin-top:22px;padding:16px 20px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;color:var(--muted);font-size:.92rem}
+
+/* Commandes */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.box h3{margin-bottom:10px}
+.box ul{padding-left:18px;color:var(--muted);font-size:.93rem}
+.box li{margin:6px 0}
+.box b{color:var(--text)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);text-align:center;font-size:.9rem}
+footer a{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-img" id="heroMedia" style="background:none"></div>
+  <div class="lanes"></div>
+  <div class="wrap">
+    <span class="badge"><i></i> Gratuit · sans publicité · pour Meta Quest 3</span>
+    <h1 class="logo">AR <span>Sports</span></h1>
+    <p class="tag">Le bar à jeux de vos rêves, installé dans votre salon, en réalité mixte.</p>
+    <div class="cta">
+      <a class="btn btn-main" id="dl" href="https://github.com/janintibo-art/ar-sports/releases/latest/download/ar_sports.apk" download>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        Télécharger l’APK
+      </a>
+      <a class="btn btn-ghost" href="#galerie">Voir les photos et vidéos</a>
+      <a class="btn btn-ghost" href="#installer">Comment l’installer ?</a>
+    </div>
+    <p class="meta" id="meta">Dernière version disponible sur GitHub</p>
+    <div class="stats">
+      <div><b>11</b><span>jeux dans une appli</span></div>
+      <div><b>1 à 4</b><span>joueurs, ou contre l’ordi</span></div>
+      <div><b>0 €</b><span>pour toujours</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="jeux">
+  <div class="wrap">
+    <p class="eyebrow">Au programme</p>
+    <h2>Onze jeux, une seule appli</h2>
+    <p class="lead">Chaque jeu se pose dans votre pièce grâce au passthrough du Quest 3. On change de jeu à tout moment, sans quitter.</p>
+    <div class="games" id="games"></div>
+  </div>
+</section>
+
+<section id="galerie" style="background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg))">
+  <div class="wrap">
+    <p class="eyebrow">Galerie</p>
+    <h2>Photos et vidéos</h2>
+    <p class="lead">Touchez une image pour l’agrandir, les flèches du clavier ou un balayage pour passer à la suivante.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filtrer"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="installer">
+  <div class="wrap">
+    <p class="eyebrow">Installation</p>
+    <h2>Sur votre Quest en 4 étapes</h2>
+    <p class="lead">L’application n’est pas (encore) sur le store Meta : on l’installe soi-même, c’est rapide.</p>
+    <div class="steps">
+      <div class="step"><h3>Mode développeur</h3><p>Dans l’appli Meta Horizon sur téléphone : Appareils, votre casque, Paramètres du casque, Mode développeur. Il faut un compte développeur Meta vérifié (gratuit).</p></div>
+      <div class="step"><h3>Télécharger l’APK</h3><p>Utilisez le bouton « Télécharger l’APK » plus haut. Le fichier s’appelle <code>ar_sports.apk</code>.</p></div>
+      <div class="step"><h3>L’envoyer au casque</h3><p>Avec <b>SideQuest</b> ou <b>Meta Quest Developer Hub</b> (glisser-déposer), ou en ligne de commande : <code>adb install -r ar_sports.apk</code></p></div>
+      <div class="step"><h3>Jouer</h3><p>Dans la bibliothèque, filtre « Sources inconnues », lancez <b>AR Sports</b>. Les mises à jour s’installent par-dessus la version précédente.</p></div>
+    </div>
+    <p class="note">Gardez le même fichier pour les mises à jour : l’APK est toujours signé avec la même clé, vos records sont conservés.</p>
+  </div>
+</section>
+
+<section id="commandes" style="padding-top:0">
+  <div class="wrap two">
+    <div class="box">
+      <h3>Aux manettes</h3>
+      <ul>
+        <li><b>Viser avec le laser</b>, gâchette pour choisir dans les menus.</li>
+        <li><b>Gâchette ou poignée</b> pour saisir une balle, un palet, une raquette ; geste de lancer, puis relâcher.</li>
+        <li><b>A / X</b> : replacer le menu devant soi.</li>
+        <li><b>B / Y</b> : pause. <b>Menu</b> (manette gauche) : retour au menu principal.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Pensé pour la pièce</h3>
+      <ul>
+        <li>Le sol réel sert de sol de jeu : bowling, pétanque et palet sont à l’échelle.</li>
+        <li>Tailles de menus, distances et gestes réglables dans le Confort.</li>
+        <li>Sons, musique et bruitages créés pour le jeu, aucun droit d’auteur.</li>
+        <li>Records et réglages mémorisés pour chaque jeu.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>AR Sports, un projet libre et gratuit · <a href="https://github.com/janintibo-art/ar-sports">Code source et versions sur GitHub</a> · <a href="https://github.com/janintibo-art/ar-sports/releases/latest">Toutes les versions</a></p>
+    <p style="margin-top:6px">Application non officielle, non affiliée à Meta. Meta et Quest sont des marques de Meta Platforms.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Agrandissement">
+  <button class="x" aria-label="Fermer">×</button>
+  <button class="pv" aria-label="Précédent">‹</button>
+  <button class="nx" aria-label="Suivant">›</button>
+  <div class="lb-in" id="lbIn"></div>
+</div>
+
+<script>
+const REPO="janintibo-art/ar-sports";
+const GAMES=[
+ ["🎳","Bowling","Classique, rapide ou entraînement, bumpers, bière et public animé.","#ff2fa0"],
+ ["🎯","Fléchettes","501 et variantes, tableau de scores, sortie en double.","#ff5a5a"],
+ ["🏓","Ping-pong","Match contre l’ordinateur à trois niveaux.","#22e4ff"],
+ ["🍃","Pétanque","Le cochonnet, les boules et le terrain ombragé.","#9be35a"],
+ ["🪵","Mölkky","Les quilles numérotées à renverser, jusqu’à 50 points.","#ffa63d"],
+ ["🥏","Palet","Palet breton, cible ou planche à trous.","#4da3ff"],
+ ["🎱","Billard","8 boules, queue et bar à l’ancienne.","#3dff9a"],
+ ["⚽","Baby-foot","Manœuvrez les barres à la main face à l’ordi.","#ffd34d"],
+ ["🏹","Tir","Carabine, arc, ball-trap et lancer de couteau.","#ff7a3d"],
+ ["🐸","La Grenouille","Jeu de palets : visez la bouche, 500 points !","#7dff6a","new"],
+ ["🏀","Basket","Panier à 1, 2 ou 3 points, chrono ou entraînement.","#ff8a3d","new"]
+];
+document.getElementById("games").innerHTML=GAMES.map(g=>`<article class="game ${g[4]||""}" style="--c:${g[3]}"><span class="ic" aria-hidden="true">${g[0]}</span><h3>${g[1]}</h3><p>${g[2]}</p></article>`).join("");
+
+/* Dernière version */
+fetch(`https://api.github.com/repos/${REPO}/releases/tags/latest`).then(r=>r.ok?r.json():null).then(r=>{
+  if(!r)return;
+  const a=(r.assets||[]).find(x=>x.name.endsWith(".apk"));
+  const d=new Date(r.published_at).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const mo=a?` · ${(a.size/1048576).toFixed(0)} Mo`:"";
+  document.getElementById("meta").textContent=`${r.name} · mis à jour le ${d}${mo}`;
+}).catch(()=>{});
+
+/* Galerie */
+const isVid=f=>/\.(mp4|webm|mov|m4v)$/i.test(f), isImg=f=>/\.(jpe?g|png|webp|gif|avif)$/i.test(f);
+const nice=f=>f.replace(/\.[^.]+$/,"").replace(/^\d+[-_ ]*/,"").replace(/[-_]+/g," ").replace(/^./,c=>c.toUpperCase());
+let items=[],view=[],cur=0;
+async function load(){
+  let idx=[];
+  try{const r=await fetch("media/index.json",{cache:"no-cache"});if(r.ok)idx=await r.json()}catch(e){}
+  const known=new Set(idx.map(i=>i.file));
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/docs/media`);
+    if(r.ok){(await r.json()).forEach(f=>{
+      if(known.has(f.name)||/poster/i.test(f.name)||!(isVid(f.name)||isImg(f.name)))return;
+      idx.push({file:f.name,title:nice(f.name),tag:isVid(f.name)?"Vidéo":"Photos"});
+    })}
+  }catch(e){}
+  items=idx.map(i=>({...i,src:"media/"+i.file,video:isVid(i.file),poster:i.poster?"media/"+i.poster:null}));
+  const hero=items.find(i=>i.video);
+  if(hero){const h=document.getElementById("heroMedia");
+    h.outerHTML=`<video class="hero-img" autoplay muted loop playsinline poster="${hero.poster||""}" src="${hero.src}"></video>`}
+  else if(items[0]){document.getElementById("heroMedia").style.cssText=`background:url(${items[0].src}) center/cover;opacity:.3`}
+  chips();render("Tous");
+}
+function chips(){
+  const tags=["Tous",...new Set(items.map(i=>i.tag).filter(Boolean))];
+  const c=document.getElementById("chips");
+  c.innerHTML=tags.map((t,i)=>`<button class="chip" aria-pressed="${i==0}" data-t="${t}">${t}</button>`).join("");
+  c.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;
+    c.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render(b.dataset.t)}
+}
+function render(t){
+  view=items.filter(i=>t==="Tous"||i.tag===t);
+  const g=document.getElementById("gallery");
+  if(!view.length){g.innerHTML='<p class="empty">Les photos et vidéos arrivent bientôt.</p>';return}
+  g.innerHTML=view.map((i,n)=>`<button class="shot ${i.video?"video":""}" data-n="${n}" aria-label="${i.title}">
+    <img loading="lazy" src="${i.video?(i.poster||""):i.src}" alt="${i.title}">
+    ${i.video?'<div class="play"><span></span></div>':""}
+    <span class="cap">${i.title}</span></button>`).join("");
+}
+document.getElementById("gallery").onclick=e=>{const b=e.target.closest(".shot");if(b)open(+b.dataset.n)};
+const lb=document.getElementById("lb"),lbIn=document.getElementById("lbIn");
+function open(n){
+  cur=(n+view.length)%view.length;const i=view[cur];
+  lbIn.innerHTML=(i.video?`<video src="${i.src}" controls autoplay playsinline></video>`:`<img src="${i.src}" alt="${i.title}">`)+`<p>${i.title} · ${cur+1}/${view.length}</p>`;
+  lb.classList.add("open");document.body.style.overflow="hidden";
+}
+function close(){lb.classList.remove("open");lbIn.innerHTML="";document.body.style.overflow=""}
+lb.querySelector(".x").onclick=close;
+lb.querySelector(".pv").onclick=()=>open(cur-1);
+lb.querySelector(".nx").onclick=()=>open(cur+1);
+lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)});
+let sx=null;
+lb.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)open(cur+(d<0?1:-1));sx=null});
+load();
+</script>
+</body>
+</html>

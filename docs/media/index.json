@@ -1,0 +1,88 @@
+[
+ {
+  "file": "apercu.mp4",
+  "title": "Aperçu des jeux (vidéo)",
+  "tag": "Vidéo",
+  "poster": "apercu-poster.jpg"
+ },
+ {
+  "file": "01-bowling-piste.jpg",
+  "title": "Bowling : la piste et Gégé",
+  "tag": "Bowling"
+ },
+ {
+  "file": "02-bowling-tableau.jpg",
+  "title": "Le tableau des scores géant",
+  "tag": "Bowling"
+ },
+ {
+  "file": "03-bowling-bar.jpg",
+  "title": "Le bar, la bière et l’ambiance",
+  "tag": "Bowling"
+ },
+ {
+  "file": "04-flechettes.jpg",
+  "title": "Fléchettes 501",
+  "tag": "Fléchettes"
+ },
+ {
+  "file": "05-couteau.jpg",
+  "title": "Lancer de couteau",
+  "tag": "Tir"
+ },
+ {
+  "file": "06-ping-pong.jpg",
+  "title": "Ping-pong contre l’ordinateur",
+  "tag": "Ping-pong"
+ },
+ {
+  "file": "07-baby-foot.jpg",
+  "title": "Baby-foot : barres à manier à la main",
+  "tag": "Baby-foot"
+ },
+ {
+  "file": "08-billard.jpg",
+  "title": "Billard à 8 boules",
+  "tag": "Billard"
+ },
+ {
+  "file": "09-grenouille.jpg",
+  "title": "La Grenouille : visez la bouche !",
+  "tag": "Grenouille"
+ },
+ {
+  "file": "10-basket.jpg",
+  "title": "Basket : 1, 2 ou 3 points",
+  "tag": "Basket"
+ },
+ {
+  "file": "11-palet.jpg",
+  "title": "Palet : cible, planche ou trous",
+  "tag": "Palet"
+ },
+ {
+  "file": "12-petanque.jpg",
+  "title": "Pétanque sur le terrain",
+  "tag": "Pétanque"
+ },
+ {
+  "file": "13-changer-de-jeu.jpg",
+  "title": "Changer de jeu sans quitter",
+  "tag": "Menu"
+ },
+ {
+  "file": "14-equip-arc.jpg",
+  "title": "L’arc et sa flèche",
+  "tag": "Tir"
+ },
+ {
+  "file": "15-equip-raquettes.jpg",
+  "title": "Raquettes et balle",
+  "tag": "Ping-pong"
+ },
+ {
+  "file": "16-equip-flechette.jpg",
+  "title": "Fléchette détaillée",
+  "tag": "Fléchettes"
+ }
+]
