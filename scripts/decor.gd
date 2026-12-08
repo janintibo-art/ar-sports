@@ -16,6 +16,7 @@ static func tree(height: float = 3.2, seed_value: int = 1) -> Node3D:
 		var pos := Vector3(rng.randf_range(-0.35, 0.35), height * 0.68 + rng.randf_range(0.0, 0.45), rng.randf_range(-0.35, 0.35))
 		n.add_child(BowlingArt.sphere(r, BowlingArt.mat(c, 0.95), pos, 12))
 	n.add_child(local_blob(1.6))
+	MeshMerge.merge_static(n, null, "Fusion", true)
 	return n
 
 
@@ -25,6 +26,7 @@ static func bush(radius: float = 0.35) -> Node3D:
 	n.add_child(BowlingArt.sphere(radius, g, Vector3(0, radius * 0.7, 0), 10))
 	n.add_child(BowlingArt.sphere(radius * 0.7, BowlingArt.mat(Color(0.26, 0.52, 0.22), 0.95), Vector3(radius * 0.7, radius * 0.5, 0.1), 10))
 	n.add_child(local_blob(radius * 3.0))
+	MeshMerge.merge_static(n, null, "Fusion", true)
 	return n
 
 
@@ -37,6 +39,7 @@ static func bench() -> Node3D:
 	for sx in [-0.55, 0.55]:
 		n.add_child(BowlingArt.box(Vector3(0.05, 0.45, 0.4), metal, Vector3(sx, 0.225, 0)))
 	n.add_child(local_blob(1.5))
+	MeshMerge.merge_static(n, null, "Fusion", true)
 	return n
 
 
@@ -47,6 +50,7 @@ static func lamp(height: float = 2.6, color: Color = Color(1.0, 0.85, 0.5)) -> N
 	n.add_child(BowlingArt.cylinder(0.12, 0.12, 0.03, metal, Vector3(0, 0.015, 0), 14))
 	n.add_child(BowlingArt.sphere(0.12, BowlingArt.glow(color, 2.0), Vector3(0, height + 0.08, 0), 14))
 	if not VisualStyle.detailed:
+		MeshMerge.merge_static(n, null, "Fusion", true)
 		return n
 	var h := BowlingArt.halo(Vector2(0.6, 0.6), color * Color(1, 1, 1, 0.22))
 	h.position = Vector3(0, height + 0.08, 0.02)
@@ -55,6 +59,7 @@ static func lamp(height: float = 2.6, color: Color = Color(1.0, 0.85, 0.5)) -> N
 	h2.position = Vector3(0, height + 0.08, 0.02)
 	h2.rotation_degrees.y = 90
 	n.add_child(h2)
+	MeshMerge.merge_static(n, null, "Fusion", true)
 	return n
 
 
@@ -68,6 +73,7 @@ static func plant(height: float = 0.9) -> Node3D:
 		l.rotation = Vector3(sin(a) * 0.45, 0, -cos(a) * 0.45)
 		n.add_child(l)
 	n.add_child(local_blob(0.6))
+	MeshMerge.merge_static(n, null, "Fusion", true)
 	return n
 
 
@@ -172,6 +178,7 @@ static func sport_corner(kind: String, pos: Vector3) -> Node3D:
 		"garden":
 			var box := flower_box()
 			n.add_child(box)
+	MeshMerge.merge_static(n, null, "Fusion", true)
 	return n
 
 
@@ -186,6 +193,7 @@ static func flower_box() -> Node3D:
 		var blossom := BowlingArt.sphere(0.039, BowlingArt.mat(color), Vector3(x, 0.29, 0), 8)
 		blossom.scale.y = 0.55
 		n.add_child(blossom)
+	MeshMerge.merge_static(n, null, "Fusion", true)
 	return n
 
 

@@ -258,6 +258,13 @@ jobs:
           grep -q "SELFTEST v59=OK" v59.log
           if grep -qE "SCRIPT ERROR|Parse Error" v59.log; then exit 1; fi
 
+      - name: Vérifier la fusion du décor v60
+        run: |
+          set -o pipefail
+          timeout 60 godot --headless -s tools/check_v60.gd 2>&1 | tee v60.log
+          grep -q "SELFTEST v60=OK" v60.log
+          if grep -qE "SCRIPT ERROR|Parse Error" v60.log; then exit 1; fi
+
       - name: Exporter l'APK
         env:
           GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/keys/debug.keystore

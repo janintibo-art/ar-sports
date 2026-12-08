@@ -299,3 +299,7 @@ Base v49. `UiPanel.floor_clearance` empêche le panneau de descendre dans la tab
 ## v59 (0.59.0) — finitions graphiques
 - BodyShadow (ombre qui suit un objet) pour basket, grenouille, Mölkky ; MSAA 3D 4x ; VisualStyle.write_cfg pour toutes les sauvegardes ; check_v59 dans le CI. Voir NOTES_V59.md.
 - Reste : fusion des décors (arbres, bancs, plantes), éclairage d'appoint, options 120 Hz.
+
+## v60 (0.60.0) — fusion du décor
+- MeshMerge.merge_static(..., tint=true) fusionne aussi les matériaux unis (couleurs en sommets) ; appelé à la fin de Decor.tree/bush/bench/lamp/plant/flower_box/sport_corner. Pétanque 240 → 183 appels de dessin, palet 221 → 187, billard 215 → 183. check_v60 dans le CI. Voir NOTES_V60.md.
+- Reste : éclairage d'appoint, options 120 Hz, fusion des figurines mobiles du baby-foot (330 appels).
