@@ -291,3 +291,7 @@ Base v49. `UiPanel.floor_clearance` empêche le panneau de descendre dans la tab
 ## v55–v56 — page GitHub Pages, logo et icône
 - v55 : page de présentation dans docs/ (index.html, galerie lue depuis docs/media/index.json + dossier docs/media via l'API GitHub, vidéo d'aperçu, bouton APK vers releases/latest/download/ar_sports.apk). Pages : source main /docs. URL : https://janintibo-art.github.io/ar-sports/
 - v56 (0.56.0) : nouveau logo et icône (boule de bowling rose, quille, visière néon). icon.svg, icons/icon_192.png, adaptive_bg/fg/mono_432.png ; docs/logo.svg|png, favicon.svg, og.png ajoutés au site.
+
+## v58 (0.58.0) — workflow
+- Export release avec repli debug (variables GODOT_ANDROID_KEYSTORE_RELEASE_* = clé debug), publication non destructive de la release « latest » (upload --clobber, étiquette déplacée), paths-ignore pour docs/ README et notes. Voir NOTES_V58.md.
+- Reste : options graphiques (MSAA 4×, ombres de contact, éclairage), fusion des décors Mölkky/pétanque/grenouille, retour de ConfigFile.save().

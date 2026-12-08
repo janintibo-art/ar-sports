@@ -3,6 +3,13 @@ name: Build APK Quest
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "README.md"
+      - "CONTEXTE.md"
+      - "NOTES*.md"
+      - "ANALYSE*.md"
+      - ".github/FUNDING.yml"
   workflow_dispatch:
 
 permissions:
@@ -249,11 +256,23 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/keys/debug.keystore
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ github.workspace }}/keys/debug.keystore
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: android
         run: |
           sed -i "s/^version\/code=.*/version\/code=${{ github.run_number }}/" export_presets.cfg
           mkdir -p build
-          godot --headless --install-android-build-template --export-debug "Meta Quest" build/ar_sports.apk 2>&1 | grep -vE "OpenXR-Loader"
-          test -f build/ar_sports.apk
+          MODE=release
+          godot --headless --install-android-build-template --export-release "Meta Quest" build/ar_sports.apk > export.log 2>&1 || true
+          grep -vE "OpenXR-Loader" export.log | tail -30
+          if [ ! -s build/ar_sports.apk ]; then
+            echo "::warning::Export release impossible, repli sur le mode debug"
+            MODE=debug
+            rm -f build/ar_sports.apk
+            godot --headless --install-android-build-template --export-debug "Meta Quest" build/ar_sports.apk 2>&1 | grep -vE "OpenXR-Loader" || true
+          fi
+          test -s build/ar_sports.apk
+          echo "EXPORT_MODE=$MODE" >> "$GITHUB_ENV"
           ls -la build
 
       - name: Garder l'APK comme artefact
@@ -266,5 +285,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest build/ar_sports.apk --target "${{ github.sha }}" --title "AR Sports, build ${{ github.run_number }}" --notes "APK de test pour Meta Quest (commit ${{ github.sha }})." --latest
+          NOTES="APK pour Meta Quest, export ${EXPORT_MODE} (commit ${{ github.sha }})."
+          git tag -f latest "${{ github.sha }}"
+          git push -f origin refs/tags/latest
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest build/ar_sports.apk --clobber
+            gh release edit latest --title "AR Sports, build ${{ github.run_number }}" --notes "$NOTES" --latest
+          else
+            gh release create latest build/ar_sports.apk --target "${{ github.sha }}" --title "AR Sports, build ${{ github.run_number }}" --notes "$NOTES" --latest
+          fi
