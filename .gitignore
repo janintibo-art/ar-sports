@@ -5,3 +5,5 @@ addons/godotopenxrvendors/
 *.apk
 *.aab
 *.idsig
+*.jks
+*.keystore
